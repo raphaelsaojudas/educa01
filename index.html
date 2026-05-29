@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloco de Nota Interativo</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f7f7fb;
+        color: #1f2937;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 24px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 280px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 16px;
+        resize: vertical;
+        box-sizing: border-box;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        gap: 12px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        background: #dc2626;
+        color: #fff;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #b91c1c;
+      }
+
+      .meta {
+        color: #6b7280;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Bloco de Nota Interativo</h1>
+      <textarea id="note" placeholder="Escreva suas anotações aqui..."></textarea>
+      <div class="actions">
+        <span class="meta" id="status">0 caracteres</span>
+        <button id="clear" type="button">Limpar</button>
+      </div>
+    </main>
+
+    <script>
+      const STORAGE_KEY = "interactive-note";
+      const noteEl = document.getElementById("note");
+      const statusEl = document.getElementById("status");
+      const clearButton = document.getElementById("clear");
+
+      function updateStatus() {
+        statusEl.textContent = `${noteEl.value.length} caracteres`;
+      }
+
+      const savedNote = localStorage.getItem(STORAGE_KEY);
+      if (savedNote) {
+        noteEl.value = savedNote;
+      }
+      updateStatus();
+
+      noteEl.addEventListener("input", () => {
+        localStorage.setItem(STORAGE_KEY, noteEl.value);
+        updateStatus();
+      });
+
+      clearButton.addEventListener("click", () => {
+        noteEl.value = "";
+        localStorage.removeItem(STORAGE_KEY);
+        updateStatus();
+        noteEl.focus();
+      });
+    </script>
+  </body>
+</html>
